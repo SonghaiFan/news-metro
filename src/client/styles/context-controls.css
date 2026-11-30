@@ -1,0 +1,104 @@
+/* Scope geometry and editor layout. Visual roles live in interface.css. */
+.frame-lasso-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  cursor: crosshair;
+  pointer-events: auto;
+  touch-action: none;
+  outline-offset: -3px;
+}
+.frame-lasso-overlay svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.frame-lasso-overlay polygon { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: var(--accent); stroke-width: 2; }
+.frame-lasso-help {
+  position: absolute; left: 50%; top: 3.5rem; transform: translateX(-50%);
+  display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
+  width: max-content; max-width: calc(100% - 2rem); padding: .6rem;
+  background: white; border: 1px solid var(--ink); font-size: .72rem; cursor: default;
+}
+.frame-lasso-help button { min-height: 2rem; background: white; border: 1px solid var(--line); }
+
+/* Schema inspection stays beside reading; editing belongs to Explore. */
+.schema-preview { padding: 0 0 12px; font-size: 11px; }
+.schema-preview summary, .schema-text-button { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.schema-details { font-size: 11px; line-height: 1.5; padding-top: 8px; overflow-wrap: anywhere; }
+.schema-details p { margin: 4px 0; }
+.schema-frame-detail { border-left: 2px solid #bbb; margin-top: 12px; padding-left: 10px; }
+.schema-details ul { padding-left: 16px; max-height: 180px; overflow: auto; }
+.schema-text-button { background: none; border: 0; padding: 8px 0; font: inherit; }
+.schema-editor { width: min(680px, calc(100vw - 32px)); max-height: 88dvh; overflow: auto; background: white; color: #171916; border: 2px solid #171916; padding: 24px; font-family: var(--font-interface); }
+.schema-editor::backdrop { background: #0006; }
+.schema-editor header, .schema-editor footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.schema-editor header { border-bottom: 2px solid; padding-bottom: 16px; }
+.schema-editor h2 { font-size: 26px; margin: 4px 0 0; letter-spacing: -.035em; }
+.schema-eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+.schema-editor button { background: white; border: 1px solid #aaa; padding: 8px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.schema-editor button:disabled { opacity: .4; cursor: default; }
+.schema-editor button[aria-pressed=true], .schema-editor button[type=submit] { color: white; background: #171916; border-color: #171916; }
+.schema-editor-nav { display: flex; gap: 8px; margin: 16px 0; }
+.schema-editor label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; margin: 12px 0; flex: 1; min-width: 0; }
+.schema-editor input:not([type=checkbox]), .schema-editor select { width: 100%; border: 1px solid #bbb; border-radius: 0; padding: 8px; background: white; color: inherit; font: inherit; }
+.schema-editor fieldset { border: 1px solid #bbb; padding: 12px; margin: 20px 0; min-width: 0; }
+.schema-editor legend { font-size: 12px; font-weight: 700; padding: 0 5px; }
+.schema-field-pair { display: flex; gap: 16px; }
+.schema-frame-picker { display: flex; align-items: center; gap: 8px; }
+.schema-evidence-list { max-height: 220px; overflow: auto; }
+.schema-evidence-list label { flex-direction: row; align-items: baseline; gap: 8px; line-height: 1.5; }
+.schema-route-editor { border-top: 1px solid #bbb; padding: 8px 0 16px; }
+.schema-editor p { font-size: 12px; line-height: 1.5; }
+.schema-editor footer { position: sticky; bottom: -24px; padding: 16px 0; background: white; border-top: 2px solid; }
+.schema-editor footer button { flex-shrink: 0; }
+@media (max-width: 600px) { .schema-editor { padding: 16px; } .schema-field-pair { flex-direction: column; gap: 0; } .schema-editor footer { bottom: -16px; } }
+.context-envelope { position: absolute; pointer-events: none; z-index: 2; border: 1px dashed #64716c; box-sizing: border-box; }
+.context-envelope > span { position: absolute; left: -1px; top: -20px; padding: 3px 6px; background: var(--ink); color: white; font: 700 9px Arial,sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.context-envelope-paper {
+  border: 1px solid rgba(23, 25, 22, .12);
+  border-radius: 2px;
+  box-shadow: 0 10px 28px rgba(23, 25, 22, .1), 0 0 0 9999px #f1efe9;
+}
+.map-paper-axis {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  color: var(--ink);
+  font: 650 13px/1.2 Arial, Helvetica, sans-serif;
+}
+.map-paper-axis strong { display: flex; align-items: center; gap: 5px; }
+.map-paper-axis i { font-size: 18px; font-style: normal; font-weight: 400; }
+.map-paper-axis.is-vertical { flex-direction: row-reverse; align-items: flex-start; }
+.map-paper-axis.is-vertical strong:last-child { flex-direction: row-reverse; }
+.explore-map-caption {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  text-align: left;
+  transform: scale(var(--explore-caption-scale, 1));
+  transform-origin: top left;
+}
+.explore-map-caption-kicker,
+.explore-map-caption-title,
+.explore-map-caption-summary {
+  position: absolute;
+  display: block;
+}
+.explore-map-caption-kicker {
+  color: var(--accent-deep);
+  font: 700 9px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.explore-map-caption-title {
+  font: 600 20px/1.08 var(--font-editorial);
+  letter-spacing: -.02em;
+}
+.explore-map-caption-summary {
+  color: var(--muted);
+  font: 400 12px/1.42 Arial, Helvetica, sans-serif;
+}
+
+/* Context contains three dependent elements; scopes are children of its frame. */
+
+/* Direct selection with a lightweight contextual menu. */

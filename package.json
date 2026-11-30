@@ -1,0 +1,52 @@
+{
+  "name": "news-metro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "setup": "npm ci",
+    "dev": "next dev",
+    "start": "next start",
+    "build": "next build --webpack",
+    "verify:server": "node scripts/verify-server.mjs",
+    "docker:up": "docker compose up --build",
+    "mcp": "node --env-file-if-exists=.env --import ./scripts/alias-hook.mjs scripts/news-map-mcp.mjs",
+    "test": "node --experimental-strip-types --import ./scripts/alias-hook.mjs --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "typecheck:legacy": "node scripts/check-legacy-references.mjs",
+    "generate:examples": "node --experimental-strip-types --import ./scripts/alias-hook.mjs scripts/generate-featured-examples.mjs",
+    "notices": "node scripts/generate-third-party-licenses.mjs"
+  },
+  "dependencies": {
+    "@chenglou/pretext": "^0.0.8",
+    "@crawlee/browser-pool": "^3.5.2",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "d3": "^7.9.0",
+    "defuddle": "^0.19.3",
+    "jsdom": "26.1.0",
+    "motion": "^13.2.0",
+    "next": "^16.1.6",
+    "p-limit": "^3.1.0",
+    "paper": "^0.12.18",
+    "playwright-core": "^1.61.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "uuid": "^14.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/d3": "^7.4.3",
+    "@types/node": "26.4.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "tailwindcss": "^4.3.3",
+    "typescript": "7.0.2"
+  },
+  "license": "MIT"
+}

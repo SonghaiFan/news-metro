@@ -1,0 +1,10 @@
+services:
+  news_metro:
+    build:
+      context: .
+    environment:
+      PORT: 8080
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

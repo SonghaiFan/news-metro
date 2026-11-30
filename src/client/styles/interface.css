@@ -1,0 +1,140 @@
+/* Shared tokens and compatibility styling for the preserved magazine,
+   canvas renderer, and remaining legacy surfaces. New UI belongs in JSX
+   Tailwind utilities; do not add component override chains here. */
+:root {
+  --font-interface: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-editorial-face: Georgia, "Times New Roman", serif;
+  /* Mondrian palette: blue, red, yellow, paper, and charcoal. */
+  --mondrian-blue: #0101fd;
+  --mondrian-red: #ff0101;
+  --mondrian-yellow: #fff001;
+  --ink: #30303a;
+  --muted: #5f5f67;
+  --paper: #f9f9f9;
+  --panel: #f9f9f9;
+  --line: #b8b8be;
+  --accent: var(--mondrian-blue);
+  --accent-deep: var(--mondrian-blue);
+  --focus-ring: var(--mondrian-blue);
+  --control-fill: #e7e7ea;
+  --selection-fill: #fff7b5;
+  /* The hairline around floating canvas chrome, lighter than --line. */
+  --toolbar-edge: color-mix(in srgb, var(--ink) 8%, transparent);
+  --surface-shadow: none;
+  --popover-shadow: 0 12px 36px #00000022, 0 0 0 1px #0000000a;
+  --target: 2.25rem;
+  --motion-stage: 320ms;
+  --motion-quick: 160ms;
+  --motion-ease: cubic-bezier(.76, 0, .24, 1);
+  font-family: var(--font-interface);
+  color: var(--ink);
+  background: var(--paper);
+}
+html, body { background: var(--paper); }
+.frank-app { --frank-header-height: 64px; font-family: var(--font-interface); }
+::selection { background: var(--mondrian-yellow); color: var(--ink); }
+button, input, select, textarea { font-family: inherit; }
+.frank-app :is(button, input, textarea, select, summary), dialog :is(button, input, select) { border-radius: 3px; -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 10%, transparent); }
+:is(.frank-app, dialog) :is(button, a, input, textarea, select, summary):focus-visible { outline: 3px solid color-mix(in srgb, var(--focus-ring) 60%, transparent); outline-offset: 3px; }
+:is(.frank-app, dialog) button:disabled { cursor: default; }
+/* App navigation is separate from contextual tools. */
+.frank-app .stage-viewport { height: calc(100dvh - var(--frank-header-height)); }
+.frank-app.mode-create .stage-viewport { height: 100dvh; }
+/* Start with one decision: the topic. */
+.frank-app .stage-panel-create { background: var(--paper); }
+.frank-app .stage-panel-create::before, .frank-app .stage-panel-create::after { display: none; }
+/* Inspectors float above the map; their scrolling and camera boundaries stay
+   in the existing workspace layout. */
+.frank-app .story-workspace { --drawer-paper: var(--panel); --drawer-edge: var(--line); --drawer-rule: var(--line); --drawer-shadow: var(--surface-shadow); background: var(--paper); }
+.frank-app .stage-workflow-panel:not(.is-feed) { border: 1px solid #00000010; border-radius: 0; background: var(--panel); box-shadow: var(--surface-shadow); overflow: hidden; }
+/* The same rows and menus manage both scopes and routes. */
+.frank-app .route-manager-slot { border-color: var(--line); }
+/* Read retains its original magazine layout in edition.css. */
+.schema-preview { font-size: 12px; padding-bottom: 12px; }
+.schema-preview summary { color: var(--accent-deep); text-decoration: none; }
+.schema-details { font-size: 12px; }
+/* Canvas toolbar controls are components now: src/components/ui/Toolbar.tsx. */
+.map-tooltip-trigger { display: inline-flex; flex: 0 0 auto; }
+.map-tooltip {
+  position: fixed;
+  z-index: 100;
+  max-width: min(19rem, calc(100vw - 1.5rem));
+  padding: .45rem .6rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  background: var(--ink);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+  color: var(--paper);
+  font: 500 12px/1.35 var(--font-interface);
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, -100%);
+}
+.map-tooltip[data-placement="bottom"] { transform: translate(-50%, 0); }
+@media (pointer: coarse) { .map-tooltip { display: none; } }
+.context-envelope { border-color: #86868b; }
+.context-envelope > span { background: #6e6e73; border-radius: 4px 4px 0 0; font: 500 11px var(--font-interface); text-transform: none; letter-spacing: 0; }
+.frame-lasso-overlay polygon { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: var(--accent); }
+.frame-lasso-help { border: 1px solid var(--line); border-radius: 3px; box-shadow: var(--surface-shadow); font-size: 12px; }
+/* Sheets, alerts, article reader, and transient feedback. */
+.schema-editor { border: 0; border-radius: 3px; background: var(--panel); color: var(--ink); box-shadow: var(--popover-shadow); font-family: var(--font-interface); }
+.article-stack-switcher button { border-radius: 3px; }
+.schema-editor header, .schema-editor footer { border-width: 1px; border-color: var(--line); }
+.schema-editor button { border: 0; border-radius: 3px; background: var(--control-fill); font-size: 13px; }
+.schema-editor button[aria-pressed=true], .schema-editor button[type=submit] { background: var(--accent-deep); }
+.schema-editor :is(input:not([type=checkbox]), select) { border-radius: 3px; border-color: var(--line); min-height: 36px; font-size: 14px; }
+.schema-editor fieldset { border-color: var(--line); border-radius: 3px; }
+@media (min-width: 721px) {
+  .frank-app .stage-workflow-panel:not(.is-feed).position-right { right: 0; bottom: 0; max-height: calc(100% - 64px); }
+  .frank-app .stage-workflow-panel:not(.is-feed).position-left { left: 0; bottom: 0; max-height: calc(100% - 64px); }
+}
+@media (max-width: 720px) {
+  .frank-app .stage-workflow-panel:not(.is-feed).position-right { border-radius: 0; border: 1px solid #00000010; }
+}
+@media (prefers-reduced-transparency: reduce) {
+}
+@media (prefers-reduced-motion: reduce) {
+  .frank-app *, .article-reader-backdrop * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+.frank-app .metro-canvas-wrap { background-color: var(--paper); background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.15px); }
+.frank-app .schema-text-button { padding: 10px 0; color: var(--accent-deep); font-size: 13px; text-decoration: none; }
+.frank-app .story-workspace .workflow-panel .schema-preview { margin-inline: 16px; }
+@media (max-width: 720px) {
+  .frank-app .story-workspace.map-open { --mobile-workflow-panel-height: min(54dvh, 460px); }
+  .frank-app .story-workspace.map-open:has(.stage-workflow-panel[data-mobile-collapsed="true"]) {
+    --mobile-workflow-panel-height: 3.25rem;
+  }
+  .frank-app .story-workspace.map-open .stage-workflow-panel.position-right:not(.is-feed) { height: var(--mobile-workflow-panel-height); max-height: var(--mobile-workflow-panel-height); }
+}
+@media (prefers-contrast: more) {
+  :root { --muted: #45454a; --line: #96969c; }
+}
+.frank-app .canvas-action-cue { border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); border-radius: 3px; background: var(--panel); box-shadow: var(--surface-shadow); color: var(--muted); font: 500 12px/1.4 var(--font-interface); }
+.frank-app .canvas-action-cue.tone-ready { background: var(--selection-fill); color: var(--accent-deep); border-color: color-mix(in srgb, var(--accent) 16%, transparent); }
+.frank-app .canvas-action-cue.tone-alert { color: var(--mondrian-red); }
+
+/* Newspaper typography and rules; the editor keeps its progressive disclosure. */
+.frank-app .stage-workflow-panel:not(.is-feed) { border-color: var(--line); }
+/* Restore the established Read surface, without replacing its twelve-column
+   spans, editorial roles, image placement, or responsive container rules. */
+.frank-app .story-workspace .frank-article-feed,
+.frank-app .story-workspace .frank-article-feed .feed-sidebar-top,
+.frank-app .story-workspace .frank-article-feed .news-feed-header,
+.frank-app .story-workspace .frank-article-feed .news-feed-card { background-color: var(--paper); }
+.frank-app .story-workspace .frank-article-feed .news-feed-card { border-radius: 0; box-shadow: none; }
+.frank-app .feed-story-image { border-radius: 0; aspect-ratio: 16 / 9; }
+.frank-app .feed-story-image img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Unknown-duration work remains visibly active without inventing a percentage. */
+@keyframes read-progress-travel {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+.frank-app .read-progress-indeterminate {
+  animation: read-progress-travel 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .frank-app .read-progress-indeterminate {
+    animation: none;
+    transform: translateX(100%);
+  }
+}

@@ -1,0 +1,59 @@
+/* The single stylesheet entry point. It orders the whole cascade explicitly:
+ *
+ *   theme    Tailwind's variables, referencing the palette in interface.css
+ *   base     element defaults
+ *   legacy   the preserved magazine and canvas CSS, in its original order
+ *   utilities JSX utilities, which therefore win without needing `important`
+ *
+ * JSX utilities are authoritative over the legacy sheets because `utilities` is
+ * the last layer, not because every declaration is forced. That means a legacy
+ * rule can still be overridden the normal way, and a component's own utilities
+ * compose predictably instead of racing each other at equal weight.
+ *
+ * Two rules for anything added here. Do not import Preflight: it would reset
+ * the preserved edition. Do not move a legacy sheet out of `legacy` without
+ * moving its rules into a component — an unlayered sheet beats every layer. */
+@layer theme, base, legacy, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+
+/* Order within the layer is load-bearing: later sheets override earlier ones,
+ * and interface.css is last because it carries the current palette pass. */
+@import "./canvas-editorial.css" layer(legacy);
+@import "./edition.css" layer(legacy);
+@import "./map-workspace.css" layer(legacy);
+@import "./context-controls.css" layer(legacy);
+@import "./interface.css" layer(legacy);
+
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../../../src/app";
+@source "../../../src/client";
+@source "../../../src/features";
+@source "../../../src/components";
+
+@layer base {
+  *, ::before, ::after { box-sizing: border-box; }
+  :is(h1, h2, h3, p) { margin-top: 0; }
+  :is(h1, h2, h3) { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+/* The palette stays in interface.css. These are references to it, not a
+ * second copy, so `text-ink` and the CSS variable cannot drift apart. */
+@theme inline {
+  --font-editorial: var(--font-editorial-face);
+  --color-control: var(--control-fill);
+  --color-selected: var(--selection-fill);
+  --shadow-popover: var(--popover-shadow);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-toolbar-edge: var(--toolbar-edge);
+  --color-panel: var(--panel);
+  --color-paper: var(--paper);
+  --color-accent-deep: var(--accent-deep);
+  --font-sans: var(--font-interface);
+  /* Compatibility for existing editorial role classes. */
+  --font-serif: var(--font-interface);
+}
