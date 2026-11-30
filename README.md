@@ -10,6 +10,7 @@
 <p align="center"><b>See the news in context.</b></p>
 
 <p align="center">
+  <a href="https://github.com/SonghaiFan/news-metro">GitHub</a> ·
   <a href="https://news-metro.songhai.site">Live app</a> ·
   <a href="docs/README.md">Project guide</a> ·
   <a href="#run-it-locally">Run locally</a> ·

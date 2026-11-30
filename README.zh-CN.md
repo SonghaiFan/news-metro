@@ -10,6 +10,7 @@
 <p align="center"><b>在脉络中读懂新闻。</b></p>
 
 <p align="center">
+  <a href="https://github.com/SonghaiFan/news-metro">GitHub</a> ·
   <a href="https://news-metro.songhai.site">在线体验</a> ·
   <a href="docs/README.md">项目指南</a> ·
   <a href="#本地运行">本地运行</a> ·
